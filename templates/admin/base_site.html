@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{# Personalização leve do admin para ficar com a cara da Fornada #}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Fornada{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" href="{% static 'loja/img/favicon.svg' %}" type="image/svg+xml">
+<style>
+  :root {
+    --primary: #1d1d1f; --secondary: #2c2c2e; --accent: #f5a05a;
+    --header-bg: #1d1d1f; --header-link-color: #f5f5f7; --header-branding-color: #f5f5f7;
+    --breadcrumbs-bg: #2c2c2e; --link-fg: #b5541c; --link-hover-color: #9c4614;
+    --button-bg: #b5541c; --button-hover-bg: #9c4614;
+    --default-button-bg: #b5541c; --default-button-hover-bg: #9c4614;
+    --selected-row: #fbf1ea; --font-family-primary: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+  }
+  #header { padding: 14px 40px; }
+  #site-name a { font-weight: 600; letter-spacing: -0.01em; }
+  .module h2, .module caption, .inline-group h2 { background: #2c2c2e; }
+  .button, input[type=submit] { border-radius: 980px !important; }
+</style>
+{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Fornada · Gestão</a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
+{% block userlinks %}<a href="{% url 'loja:painel' %}">Painel de pedidos</a> / {{ block.super }}{% endblock %}

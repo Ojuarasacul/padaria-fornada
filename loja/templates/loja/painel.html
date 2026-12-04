@@ -1,0 +1,57 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}Painel de pedidos · Fornada{% endblock %}
+{% block body_class %}painel-body{% endblock %}
+
+{% block conteudo %}
+<meta http-equiv="refresh" content="60">
+<div class="wrap-wide">
+  <div class="painel-top">
+    <div>
+      <p class="eyebrow">Equipe · balcão e cozinha</p>
+      <h1>Pedidos de hoje</h1>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong>{{ em_aberto }}</strong><span>em aberto</span></div>
+      <div class="kpi"><strong>{{ concluidos_hoje }}</strong><span>entregues hoje</span></div>
+      <a class="kpi" href="{% url 'admin:loja_pedido_changelist' %}" style="color:inherit"><strong>›</strong><span>todos os pedidos</span></a>
+    </div>
+  </div>
+
+  <div class="kanban">
+    {% for titulo, lista in colunas %}
+    <section class="coluna">
+      <h2>{{ titulo }} <span>{{ lista|length }}</span></h2>
+      {% for p in lista %}
+      <article class="pedido-card">
+        <header>
+          <span class="hora">{{ p.horario|time:"H:i" }}</span>
+          <span class="cod">#{{ p.codigo }}</span>
+        </header>
+        <p class="quem">{{ p.nome }} · <span class="muted">{{ p.telefone|telefone }}</span></p>
+        <p style="margin:0 0 10px">
+          <span class="tag {% if p.tipo == 'entrega' %}entrega{% endif %}">{% if p.tipo == 'entrega' %}Entrega{% else %}Balcão{% endif %}</span>
+          <span class="tag">{{ p.get_pagamento_display }}</span>
+          {% if p.status == 'caminho' %}<span class="tag">A caminho</span>{% endif %}
+        </p>
+        <ul>
+          {% for i in p.itens.all %}<li>{{ i.quantidade }}× {{ i.nome }}</li>{% endfor %}
+        </ul>
+        {% if p.tipo == 'entrega' %}<p class="muted" style="font-size:13px;margin:0 0 12px">{{ p.endereco }}</p>{% endif %}
+        {% if p.observacoes %}<div class="obs">{{ p.observacoes }}</div>{% endif %}
+        <form method="post" action="{% url 'loja:painel_avancar' p.codigo %}">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-dark" type="submit" style="width:100%">Marcar como “{{ p.proximo_status_nome }}”</button>
+        </form>
+      </article>
+      {% empty %}
+      <div class="coluna-vazia">Nenhum pedido aqui</div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block rodape %}{% endblock %}

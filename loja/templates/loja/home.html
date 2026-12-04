@@ -1,0 +1,136 @@
+{% extends 'loja/base.html' %}
+{% load static loja_extras %}
+
+{% block conteudo %}
+
+{# ---------- HERO ---------- #}
+<section class="hero">
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Padaria Fornada</p>
+    <h1 class="headline">Pão quente.<br>Sem fila.</h1>
+    <p class="lead">Escolha pelo celular, marque o horário e pegue tudo pronto no balcão expresso. Ou receba em casa.</p>
+    <div class="cta-row">
+      <a class="btn" href="{% url 'loja:cardapio' %}">Fazer pedido</a>
+      <a class="link-more" href="#fornadas">Ver as fornadas de hoje</a>
+    </div>
+  </div>
+  <img class="hero-img" src="{% static 'loja/img/hero-cesta.jpg' %}" alt="Cesta com pães artesanais sobre fundo escuro">
+  <div class="wrap hero-meta">
+    <div><strong>20 min</strong>do pedido até o balcão</div>
+    <div><strong>5×</strong>pão francês saindo por dia</div>
+    <div><strong>3 km</strong>de raio para entrega</div>
+  </div>
+</section>
+
+{# ---------- FORNADAS ---------- #}
+<section class="section section-alt" id="fornadas">
+  <div class="wrap">
+    <div class="section-head left reveal">
+      <p class="eyebrow">Fornadas de hoje</p>
+      <h2 class="title">Saiba a hora certa<br>de cada pão.</h2>
+      <p class="lead">Veja o que acabou de sair do forno e o que vem a seguir. Peça antes e ele te espera quentinho.</p>
+    </div>
+    <div class="fornadas reveal">
+      {% for item in fornadas %}
+      <a class="fornada" href="{{ item.f.produto.get_absolute_url }}">
+        <span class="hora">{{ item.f.horario|time:"H:i" }}</span>
+        <span class="nome">{{ item.f.produto.nome }}</span>
+        {% if item.status == 'quentinho' %}<span class="status quentinho">Quentinho agora</span>
+        {% elif item.status == 'no-forno' %}<span class="status no-forno">No forno</span>
+        {% elif item.status == 'passou' %}<span class="status">Já saiu</span>
+        {% else %}<span class="status">Em breve</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- COMO FUNCIONA ---------- #}
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="title">Três passos.<br>Zero fila.</h2>
+    </div>
+    <div class="passos reveal">
+      <div class="passo">
+        <span class="n">01</span>
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="12" y="4" width="20" height="36" rx="4"/><path d="M19 35h6"/><path d="M17 15h10M17 20h10M17 25h6"/></svg>
+        <h3>Escolha pelo celular</h3>
+        <p>O cardápio completo, com preço e horário de cada fornada. Sem cadastro, sem senha.</p>
+      </div>
+      <div class="passo">
+        <span class="n">02</span>
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="22" cy="22" r="16"/><path d="M22 12v10l7 5"/></svg>
+        <h3>Marque o horário</h3>
+        <p>De 15 em 15 minutos. A gente separa e embala para ficar pronto exatamente na hora.</p>
+      </div>
+      <div class="passo">
+        <span class="n">03</span>
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h28l-2 22a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2L8 14z"/><path d="M16 18v-6a6 6 0 0 1 12 0v6"/><path d="M17 27l4 4 7-8"/></svg>
+        <h3>Retire no balcão expresso</h3>
+        <p>Fale o código do pedido e pronto. Prefere ficar em casa? A gente leva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- DESTAQUES ---------- #}
+<section class="section-tight">
+  <div class="wrap-wide">
+    <div class="tiles">
+      {% for p in destaques %}
+      <a class="tile reveal{% cycle ' dark' '' '' ' dark' %}" href="{{ p.get_absolute_url }}">
+        <div class="tile-copy">
+          <h3>{{ p.nome }}</h3>
+          <p>{{ p.chamada }}</p>
+          <div class="preco">{{ p.preco|brl }} / {{ p.unidade }}</div>
+          <div class="cta-row">
+            <span class="btn btn-sm">Comprar</span>
+            <span class="link-more">Saiba mais</span>
+          </div>
+        </div>
+        <img src="{{ p.url_imagem }}" alt="{{ p.nome }}" loading="lazy">
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- ENTREGA ---------- #}
+<section class="section section-dark">
+  <div class="wrap split">
+    <img class="reveal" src="{% static 'loja/img/farinha.jpg' %}" alt="Padeiro polvilhando farinha sobre a massa" loading="lazy">
+    <div class="reveal">
+      <p class="eyebrow">Entrega no bairro</p>
+      <h2 class="title">A padaria vai<br>até você.</h2>
+      <p class="lead">Chuva, pressa ou preguiça de domingo: escolha “Receber em casa” no fim do pedido e acompanhe cada etapa pelo código.</p>
+      <div class="fatos">
+        <div class="fato"><strong>R$ 6</strong><span>taxa fixa de entrega</span></div>
+        <div class="fato"><strong>3 km</strong><span>de raio a partir da loja</span></div>
+        <div class="fato"><strong>6h30</strong><span>primeira entrega do dia</span></div>
+        <div class="fato"><strong>4</strong><span>etapas para acompanhar ao vivo</span></div>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:36px">
+        <a class="btn" href="{% url 'loja:cardapio' %}">Pedir agora</a>
+        <a class="link-more" href="{% url 'loja:acompanhar' %}">Acompanhar um pedido</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- CATEGORIAS ---------- #}
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head left reveal">
+      <h2 class="title-sm">Explore o cardápio.</h2>
+    </div>
+    <div class="cats reveal">
+      {% for c in categorias %}
+      <a class="cat" href="{% url 'loja:cardapio' %}?categoria={{ c.slug }}">{{ c.nome }} <span>{{ c.produtos.count }} itens ›</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

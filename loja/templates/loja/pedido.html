@@ -1,0 +1,55 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}Pedido {{ pedido.codigo }} · Fornada{% endblock %}
+
+{% block conteudo %}
+{# atualiza sozinho a cada 30 s para o cliente ver a mudança de status #}
+<meta http-equiv="refresh" content="30">
+<div class="wrap">
+  <header class="confirmacao">
+    {% if recem_criado %}
+    <svg class="check" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-18"/></svg>
+    <h1 class="title">Pedido recebido.<br>Obrigado, {{ pedido.nome.split.0 }}.</h1>
+    {% else %}
+    <p class="eyebrow">Acompanhar pedido</p>
+    <h1 class="title">Olá, {{ pedido.nome.split.0 }}.</h1>
+    {% endif %}
+    <p class="lead">
+      {% if pedido.tipo == 'retirada' %}Seu pedido fica pronto no balcão expresso às {{ pedido.horario|time:"H:i" }}. É só chegar e falar o código abaixo.
+      {% else %}Vamos entregar em {{ pedido.endereco }} por volta das {{ pedido.horario|time:"H:i" }}.{% endif %}
+    </p>
+    <div class="codigo">{{ pedido.codigo }}</div>
+    <span class="codigo-legenda">Guarde este código. É só falar no balcão.</span>
+    {% if pedido.status == 'cancelado' %}<br><span class="cancelado">Este pedido foi cancelado. Fale com a gente pelo balcão.</span>{% endif %}
+  </header>
+
+  {% if pedido.status != 'cancelado' %}
+  <div class="timeline" aria-label="Andamento do pedido">
+    {% for e in pedido.etapas %}
+    <div class="passo-t {% if e.feito %}feito{% endif %} {% if e.atual %}atual{% endif %}">{{ e.nome }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <dl class="detalhes">
+    <div><dt>Horário</dt><dd>{{ pedido.horario|date:"d/m" }} às {{ pedido.horario|time:"H:i" }}</dd></div>
+    <div><dt>Recebimento</dt><dd>{% if pedido.tipo == 'retirada' %}Balcão expresso{% else %}Entrega{% endif %}</dd></div>
+    <div><dt>Pagamento</dt><dd>{{ pedido.get_pagamento_display }}</dd></div>
+    <div><dt>Total</dt><dd>{{ pedido.total|brl }}</dd></div>
+  </dl>
+
+  <div class="resumo" style="max-width:none;margin-top:40px">
+    {% for i in pedido.itens.all %}
+    <div class="resumo-linha"><span>{{ i.quantidade }} × {{ i.nome }}</span><span>{{ i.total|brl }}</span></div>
+    {% endfor %}
+    {% if pedido.taxa_entrega %}<div class="resumo-linha"><span>Entrega</span><span>{{ pedido.taxa_entrega|brl }}</span></div>{% endif %}
+    <div class="resumo-total"><span>Total</span><span>{{ pedido.total|brl }}</span></div>
+  </div>
+
+  <div class="cta-row" style="padding:48px 0 100px">
+    <a class="btn btn-ghost" href="{% url 'loja:cardapio' %}">Fazer outro pedido</a>
+    <a class="link-more" href="{% url 'loja:home' %}">Voltar para o início</a>
+  </div>
+</div>
+{% endblock %}

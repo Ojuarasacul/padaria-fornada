@@ -1,0 +1,99 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}Finalizar pedido · Fornada{% endblock %}
+
+{% block conteudo %}
+<div class="wrap-wide">
+  <header class="page-head" style="padding-bottom:0">
+    <h1 class="title">Quase lá.</h1>
+    <p class="lead">Só precisamos saber quem é você e quando quer o seu pedido.</p>
+  </header>
+
+  <form method="post" class="checkout" novalidate>
+    {% csrf_token %}
+    <div>
+      <section class="etapa">
+        <h2>Como você quer receber?</h2>
+        <div class="opcoes">
+          {% for r in form.tipo %}
+          <div class="opcao">
+            <input type="radio" name="tipo" id="tipo-{{ r.data.value }}" value="{{ r.data.value }}" {% if r.data.selected %}checked{% endif %}>
+            <label for="tipo-{{ r.data.value }}">
+              {% if r.data.value == 'retirada' %}Retirar no balcão expresso<small>Grátis · sem fila no caixa</small>
+              {% else %}Receber em casa<small>{{ taxa|brl }} · até 3 km</small>{% endif %}
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="campo {% if form.endereco.errors %}tem-erro{% endif %}" id="campo-endereco" style="margin-top:14px">
+          <label for="{{ form.endereco.id_for_label }}">{{ form.endereco.label }}</label>
+          {{ form.endereco }}
+          {% for e in form.endereco.errors %}<p class="erro">{{ e }}</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="etapa">
+        <h2>Para que horas?<small>Precisamos de 20 minutos para separar e embalar tudo.</small></h2>
+        <div class="campo">
+          <label for="{{ form.horario.id_for_label }}">Horário</label>
+          {{ form.horario }}
+        </div>
+      </section>
+
+      <section class="etapa">
+        <h2>Seus dados<small>Usamos só para avisar quando o pedido estiver pronto.</small></h2>
+        <div class="duas">
+          <div class="campo {% if form.nome.errors %}tem-erro{% endif %}">
+            <label for="{{ form.nome.id_for_label }}">Nome</label>
+            {{ form.nome }}
+            {% for e in form.nome.errors %}<p class="erro">{{ e }}</p>{% endfor %}
+          </div>
+          <div class="campo {% if form.telefone.errors %}tem-erro{% endif %}">
+            <label for="{{ form.telefone.id_for_label }}">Celular com DDD</label>
+            {{ form.telefone }}
+            {% for e in form.telefone.errors %}<p class="erro">{{ e }}</p>{% endfor %}
+          </div>
+        </div>
+        <div class="campo">
+          <label for="{{ form.observacoes.id_for_label }}">Observações (opcional)</label>
+          {{ form.observacoes }}
+        </div>
+      </section>
+
+      <section class="etapa">
+        <h2>Como prefere pagar?<small>O pagamento é feito na retirada ou na entrega.</small></h2>
+        <div class="opcoes tres">
+          {% for r in form.pagamento %}
+          <div class="opcao">
+            <input type="radio" name="pagamento" id="pag-{{ r.data.value }}" value="{{ r.data.value }}" {% if r.data.selected %}checked{% endif %}>
+            <label for="pag-{{ r.data.value }}">{% if r.data.value == 'cartao' %}Cartão<small>crédito ou débito</small>{% elif r.data.value == 'pix' %}Pix<small>QR Code no balcão</small>{% else %}Dinheiro<small>levamos troco</small>{% endif %}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="resumo-card">
+      <h3>Resumo</h3>
+      {% for i in itens %}
+      <div class="mini-item">
+        <img src="{{ i.produto.url_imagem }}" alt="">
+        <div>{{ i.produto.nome }}<small>{{ i.quantidade }} × {{ i.produto.preco|brl }}</small></div>
+        <span>{{ i.total|brl }}</span>
+      </div>
+      {% endfor %}
+      <div class="resumo-linha" style="margin-top:14px"><span>Subtotal</span><span>{{ subtotal|brl }}</span></div>
+      <div class="resumo-linha" id="linha-taxa" hidden><span>Entrega</span><span>{{ taxa|brl }}</span></div>
+      <div class="resumo-total"><span>Total</span>
+        <span id="total-checkout" data-sem-taxa="{{ subtotal|brl }}" data-com-taxa="{{ total_entrega|brl }}">{{ subtotal|brl }}</span>
+      </div>
+      <button class="btn btn-block" type="submit" style="margin-top:22px">Confirmar pedido</button>
+      <p class="aviso">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+        Você recebe um código para acompanhar o pedido. Nenhum pagamento é cobrado pelo site.
+      </p>
+    </aside>
+  </form>
+</div>
+{% endblock %}

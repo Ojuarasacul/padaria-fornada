@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Django: rodar o site",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/manage.py",
+      "args": ["runserver", "8001"],
+      "django": true,
+      "justMyCode": true
+    },
+    {
+      "name": "Django: rodar os testes",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/manage.py",
+      "args": ["test", "loja", "-v", "2"],
+      "django": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  // Extensões que usei no projeto. O VS Code sugere instalar quando alguém abre a pasta.
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "batisteo.vscode-django",
+    "figma.figma-vscode-extension",
+    "pkief.material-icon-theme",
+    "ms-ceintl.vscode-language-pack-pt-br"
+  ]
+}

@@ -1,0 +1,39 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block titulo %}A padaria · Fornada{% endblock %}
+
+{% block conteudo %}
+<section class="sobre-hero wrap">
+  <p class="eyebrow">A padaria</p>
+  <h1 class="headline">Fila boa é a de<br><span class="serif">massa descansando.</span></h1>
+</section>
+
+<section class="wrap-wide" style="padding-bottom:96px">
+  <div class="galeria">
+    <img src="{% static 'loja/img/vitrine.jpg' %}" alt="Vitrine da padaria cheia de pães e doces" loading="lazy">
+    <img src="{% static 'loja/img/massa.jpg' %}" alt="Mãos sovando a massa" loading="lazy">
+    <img src="{% static 'loja/img/cafe-mesa.jpg' %}" alt="Amigos brindando com cappuccinos" loading="lazy">
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <p class="manifesto reveal">
+      Quando a <b>Maria</b> assumiu a direção da Fornada, a fila dobrava a esquina às sete da manhã.
+      <b>O pão continuava ótimo. A espera, não.</b>
+      Gente desistindo na porta, cliente que morava a duas quadras e não conseguia vir.
+      Então a gente levou o balcão para o celular: <b>você escolhe, marca a hora e só passa para pegar.</b>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap info-grid">
+    <div><h4>Endereço</h4><p>Rua das Fornadas, 120<br>Asa Norte, Brasília · DF</p></div>
+    <div><h4>Horário</h4><p>Todos os dias, das 6h30 às 20h<br>Balcão expresso: mesmo horário</p></div>
+    <div><h4>Encomendas</h4><p>Bolos inteiros e pedidos grandes<br>até as 14h do dia anterior</p></div>
+  </div>
+  <div class="cta-row" style="margin-top:64px"><a class="btn" href="{% url 'loja:cardapio' %}">Ver o cardápio</a></div>
+</section>
+{% endblock %}

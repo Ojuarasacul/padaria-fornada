@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fornada — Relatório da Atividade Avaliativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 22mm 20mm 20mm; }
+  @page :first { margin: 0; }
+  :root { --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --alt:#f5f5f7; --crust:#b5541c; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; font-family: -apple-system, "SF Pro Text", Inter, "Helvetica Neue", sans-serif; color:var(--ink); font-size:10.6pt; line-height:1.6; letter-spacing:-0.005em; }
+  h1,h2,h3 { font-weight:600; letter-spacing:-0.02em; line-height:1.15; margin:0; }
+  h2 { font-size:22pt; margin:0 0 6mm; }
+  h3 { break-after:avoid; page-break-after:avoid; font-size:12.5pt; margin:7mm 0 2mm; }
+  p { margin:0 0 3.2mm; }
+  em.serif, .serif { font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-weight:400; letter-spacing:0; }
+  .eyebrow { font-size:8.5pt; font-weight:600; color:var(--crust); text-transform:uppercase; letter-spacing:.08em; margin-bottom:2mm; }
+  section { page-break-before: always; }
+  .muted { color:var(--muted); }
+  a { color:var(--crust); text-decoration:none; }
+
+  /* capa */
+  .capa { height:297mm; padding:24mm 22mm 20mm; display:flex; flex-direction:column; background:#000; color:#f5f5f7; page-break-after:always; position:relative; overflow:hidden; }
+  .capa .topo { display:flex; justify-content:space-between; font-size:9pt; color:#a1a1a6; }
+  .capa .titulo { margin-top:auto; }
+  .capa h1 { font-size:58pt; letter-spacing:-0.035em; line-height:.98; }
+  .capa h1 .serif { color:#f5a05a; }
+  .capa .sub { font-size:14pt; color:#a1a1a6; margin-top:6mm; max-width:140mm; line-height:1.4; }
+  .capa .ficha { margin-top:16mm; display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm; border-top:1px solid #333; padding-top:6mm; font-size:9.5pt; }
+  .capa .ficha span { display:block; color:#86868b; font-size:8pt; text-transform:uppercase; letter-spacing:.08em; }
+  .capa .foto { position:absolute; right:-30mm; top:30mm; width:150mm; height:150mm; border-radius:50%; background:url(../../loja/static/loja/img/hero-cesta.jpg) center/cover; opacity:.9;
+    -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 70%); }
+
+  /* sumário */
+  .sumario ol { list-style:none; padding:0; margin:8mm 0 0; counter-reset:s; }
+  .sumario li { counter-increment:s; display:flex; gap:6mm; padding:3.2mm 0; border-bottom:1px solid var(--line); font-size:12pt; }
+  .sumario li::before { content: counter(s, decimal-leading-zero); color:var(--crust); font-weight:600; width:9mm; }
+
+  figure { margin:4mm 0 5mm; page-break-inside:avoid; }
+  figure img { width:100%; display:block; border-radius:2.2mm; border:1px solid #e5e5ea; }
+  figcaption { font-size:8.6pt; color:var(--muted); margin-top:2mm; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  .dupla { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .dupla figure { margin:0 0 4mm; }
+
+  pre { font-family:"JetBrains Mono", "SF Mono", Menlo, monospace; font-size:8pt; line-height:1.5; background:#1d1d1f; color:#e8e8ed; padding:4mm 5mm; border-radius:2.2mm; white-space:pre-wrap; page-break-inside:avoid; margin:3mm 0 4mm; }
+  code { font-family:"JetBrains Mono", "SF Mono", Menlo, monospace; font-size:8.8pt; background:var(--alt); padding:.2mm 1.2mm; border-radius:1mm; }
+  pre code { background:none; padding:0; font-size:inherit; }
+  .c { color:#8e8e93; } .k { color:#f5a05a; } .s { color:#9fd39a; }
+
+  .nota { border-left:2px solid var(--crust); padding:1mm 0 1mm 5mm; margin:5mm 0; color:#3a3a3c; }
+  .nota b { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:9.4pt; margin:3mm 0 5mm; page-break-inside:avoid; }
+  th { text-align:left; font-weight:600; border-bottom:1px solid var(--ink); padding:2mm 3mm 2mm 0; }
+  td { border-bottom:1px solid var(--line); padding:2mm 3mm 2mm 0; vertical-align:top; }
+  .problema { display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin:5mm 0; }
+  .problema div { background:var(--alt); border-radius:3mm; padding:5mm; }
+  .problema b { display:block; font-size:11.5pt; margin-bottom:1mm; }
+  .grande { font-size:15pt; line-height:1.35; letter-spacing:-0.015em; margin-bottom:6mm; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="foto"></div>
+  <div class="topo"><span>IESB · Desenvolvimento Web</span><span>Atividade Avaliativa · 20 pontos</span></div>
+  <div class="titulo">
+    <h1>Pão quente.<br><span class="serif">Sem fila.</span></h1>
+    <p class="sub">Relatório e tutorial do site da padaria Fornada, desenvolvido em Django para resolver as filas e o deslocamento dos clientes da diretora Maria.</p>
+    <div class="ficha">
+      <div><span>Discente</span>____________________________</div>
+      <div><span>Turma</span>____________________________</div>
+      <div><span>Docentes</span>Francisco e William</div>
+      <div><span>Repositório</span>github.com/____/padaria-fornada</div>
+    </div>
+  </div>
+</div>
+
+<div class="sumario">
+  <p class="eyebrow">Sumário</p>
+  <h2>O que tem aqui dentro</h2>
+  <ol>
+    <li>O problema da Maria</li>
+    <li>Antes do código: conceito e guia visual</li>
+    <li>Preparando o ambiente no VS Code</li>
+    <li>Criando o projeto Django</li>
+    <li>Modelos e banco de dados</li>
+    <li>O cardápio entra pelo código</li>
+    <li>Views, URLs, sacola e checkout</li>
+    <li>Templates e CSS</li>
+    <li>O site funcionando, tela por tela</li>
+    <li>O lado da equipe: painel e admin</li>
+    <li>No celular</li>
+    <li>Testes</li>
+    <li>GitHub</li>
+    <li>Conclusão</li>
+  </ol>
+</div>
+
+<section>
+  <p class="eyebrow">01 · Contexto</p>
+  <h2>O problema da Maria</h2>
+  <p class="grande">A Maria, diretora da padaria, trouxe duas dores bem claras. Antes de pensar em qualquer tela, eu quis entender cada uma delas.</p>
+  <div class="problema">
+    <div><b>Filas longas</b>Todo mundo chega no mesmo horário, escolhe na hora, espera embalar e ainda paga no caixa. A fila cresce justamente quando o pão está saindo.</div>
+    <div><b>Deslocamento obrigatório</b>Hoje o único jeito de comprar é ir até a loja. Quem mora perto mas não pode sair (ou está com pressa) simplesmente não compra.</div>
+  </div>
+  <p>Daí veio a solução que guiou o projeto inteiro. O cliente <b>escolhe e paga pelo site</b>, marca um <b>horário de retirada</b> e chega para pegar o pedido já embalado, sem passar pela fila. Se preferir, pede <b>entrega</b> e não sai de casa. Junto disso, o site mostra os <b>horários das fornadas</b>, para que as pessoas se espalhem ao longo do dia em vez de chegar todas juntas.</p>
+  <p>Para a padaria funcionar com isso, a equipe também precisava de uma ferramenta. Por isso o projeto tem um <b>painel de pedidos</b> para o balcão e a cozinha, e um <b>admin</b> para a Maria mexer em produtos, preços e horários sem depender de programador.</p>
+  <table>
+    <tr><th>Dor</th><th>O que o site faz</th></tr>
+    <tr><td>Fila no balcão</td><td>Pedido antecipado com horário marcado e código de retirada. Horário das fornadas para espalhar o movimento.</td></tr>
+    <tr><td>Ter que ir até a loja</td><td>Opção de entrega com endereço e taxa fixa, além do acompanhamento do pedido em tempo real.</td></tr>
+    <tr><td>Equipe sem controle</td><td>Painel com colunas Recebidos → Em preparo → Prontos, e um admin personalizado.</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">02 · Conceito</p>
+  <h2>Antes do código: conceito e guia visual</h2>
+  <p>Sou formado em Publicidade e Propaganda, e na agência a gente nunca abre o software antes de ter uma ideia. Por isso fiz aqui o mesmo caminho de um job: briefing (o problema da Maria), conceito, guia visual e só depois a produção.</p>
+  <p>O conceito virou a frase do site: <em class="serif">“Pão quente. Sem fila.”</em> Em quatro palavras ela diz o benefício (pão fresco) e resolve a objeção (a fila). Todo o resto do texto segue esse tom. São frases curtas, concretas e com cara de padeiro, nunca de sistema. Em vez de “Bem-vindo ao nosso sistema de pedidos online”, escrevi “Escolha pelo celular, marque o horário e pegue tudo pronto”. Em vez de “Rastrear pedido”, a página se chama “Onde está meu pão?”.</p>
+  <p>Na parte visual, a referência foi a Apple. Gosto muito do jeito como ela deixa o produto ser o protagonista: muito espaço em branco, títulos grandes, uma única cor de destaque e fotos que fazem o trabalho pesado. Numa padaria, o produto é lindo por natureza, então essa linguagem combina. A cor de destaque é um laranja queimado (<code>#b5541c</code>) tirado da casca do pão. O resto é praticamente preto, branco e cinza.</p>
+  <p>Montei esse guia no <b>Figma</b>, com as cores como variáveis, a escala tipográfica, os componentes (botões, chips, card de produto e card de fornada) e exemplos do tom de voz. Depois passei tudo para o CSS como variáveis com os mesmos nomes.</p>
+  <figure><img src="../prints/01-figma-guia-visual.jpg" style="max-height:200mm;width:auto;margin:0 auto"><figcaption><b>Figura 1.</b> Guia visual no Figma: paleta como variáveis, tipografia, componentes reutilizáveis e tom de voz.</figcaption></figure>
+</section>
+
+<section>
+  <p class="eyebrow">03 · Ambiente</p>
+  <h2>Preparando o ambiente no VS Code</h2>
+  <p>Usei o Visual Studio Code e instalei as extensões que fazem diferença no dia a dia com Django:</p>
+  <table>
+    <tr><th>Extensão</th><th>Para que usei</th></tr>
+    <tr><td>Python + Pylance</td><td>Autocompletar, checagem de tipos e escolha do interpretador do ambiente virtual.</td></tr>
+    <tr><td>Django (batisteo)</td><td>Destaque de sintaxe e snippets nos templates <code>{% %}</code> e <code>{{ }}</code>.</td></tr>
+    <tr><td>Figma for VS Code</td><td>Abrir o arquivo do guia visual dentro do editor e consultar medidas e cores sem trocar de janela.</td></tr>
+    <tr><td>Material Icon Theme</td><td>Ícones por tipo de arquivo, que deixam a árvore do projeto mais fácil de ler.</td></tr>
+    <tr><td>Pacote de idioma pt-BR</td><td>Interface em português.</td></tr>
+  </table>
+  <p>Deixei essas extensões salvas em <code>.vscode/extensions.json</code>. Assim, quem clonar o repositório recebe a sugestão de instalar as mesmas. Também criei um <code>launch.json</code> com duas configurações, “Django: rodar o site” e “Django: rodar os testes”, para rodar tudo pelo F5.</p>
+  <div class="dupla">
+    <figure><img src="../prints/02-vscode-extensao-figma.jpg"><figcaption><b>Figura 2.</b> Extensão Figma for VS Code instalada.</figcaption></figure>
+    <figure><img src="../prints/03-vscode-extensao-django.jpg"><figcaption><b>Figura 3.</b> Extensão Django para os templates.</figcaption></figure>
+  </div>
+  <p>Antes de tudo, criei o ambiente virtual e instalei as dependências:</p>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install "Django>=4.2,&lt;5.0" Pillow
+pip freeze &gt; requirements.txt</pre>
+  <p class="muted">O Pillow é necessário porque os produtos têm um campo de imagem (<code>ImageField</code>), para a Maria poder trocar a foto pelo admin.</p>
+</section>
+
+<section>
+  <p class="eyebrow">04 · Projeto</p>
+  <h2>Criando o projeto Django</h2>
+  <p>Criei o projeto com o nome <code>config</code>, porque assim fica claro que ali só tem configuração, e uma app chamada <code>loja</code> com toda a regra de negócio:</p>
+<pre>django-admin startproject config .
+python manage.py startapp loja</pre>
+  <p>No <code>settings.py</code> fiz os ajustes abaixo:</p>
+  <ul>
+    <li>registrei a app <code>loja</code> e o <code>django.contrib.humanize</code>;</li>
+    <li>mudei o idioma para <code>pt-br</code> e o fuso para <code>America/Sao_Paulo</code>, já que os horários de retirada dependem disso;</li>
+    <li>adicionei a pasta <code>templates/</code> na raiz, para personalizar o visual do admin;</li>
+    <li>criei um <i>context processor</i> que deixa a quantidade de itens da sacola disponível em todas as páginas (aparece no ícone do menu);</li>
+    <li>passei a ler a <code>SECRET_KEY</code> e o <code>DEBUG</code> de variáveis de ambiente, para não deixar segredo fixo no código que vai para o GitHub.</li>
+  </ul>
+  <figure><img src="../prints/05-vscode-settings.jpg"><figcaption><b>Figura 4.</b> <code>settings.py</code> com a app registrada e as configurações lidas do ambiente.</figcaption></figure>
+</section>
+
+<section>
+  <p class="eyebrow">05 · Dados</p>
+  <h2>Modelos e banco de dados</h2>
+  <p>Pensei nos modelos a partir do que a padaria realmente vende e de como o pedido anda dentro da loja:</p>
+  <table>
+    <tr><th>Modelo</th><th>O que guarda</th></tr>
+    <tr><td><b>Categoria</b></td><td>Pães, Folhados, Doces e bolos, Café.</td></tr>
+    <tr><td><b>Produto</b></td><td>Nome, chamada (a frase curta do card), descrição, preço, unidade (un, 700 g, fatia…), foto, se é destaque e se está disponível hoje.</td></tr>
+    <tr><td><b>Fornada</b></td><td>O horário em que cada produto sai do forno. É o que alimenta a faixa “Saindo do forno” da home.</td></tr>
+    <tr><td><b>Pedido</b></td><td>Código curto (ex.: <code>EK197</code>), cliente, telefone, retirada ou entrega, endereço, horário marcado, forma de pagamento, observações e status.</td></tr>
+    <tr><td><b>ItemPedido</b></td><td>Produto, quantidade e uma <i>cópia</i> do nome e do preço no momento da compra. Se a Maria mudar o preço amanhã, o pedido de ontem continua certo.</td></tr>
+  </table>
+  <p>O status do pedido segue o fluxo real da loja: <b>Recebido → Em preparo → Pronto</b> (ou <b>A caminho</b>, se for entrega) <b>→ Concluído</b>. O próprio modelo sabe qual é o próximo passo, e é isso que o botão do painel da equipe usa.</p>
+  <p>A Fornada tem um método que calcula o status em relação à hora atual. É ele que faz aparecer “Quentinho agora” ou “No forno” na home:</p>
+<pre><span class="k">def</span> status(self, agora=None):
+    agora = agora <span class="k">or</span> timezone.localtime().time()
+    h = self.horario
+    minutos = (h.hour * 60 + h.minute) - (agora.hour * 60 + agora.minute)
+    <span class="k">if</span> minutos &lt;= -45: <span class="k">return</span> <span class="s">'passou'</span>
+    <span class="k">if</span> minutos &lt;= 0:   <span class="k">return</span> <span class="s">'quentinho'</span>
+    <span class="k">if</span> minutos &lt;= 30:  <span class="k">return</span> <span class="s">'no-forno'</span>
+    <span class="k">return</span> <span class="s">'em-breve'</span></pre>
+  <figure><img src="../prints/04-vscode-models.jpg"><figcaption><b>Figura 5.</b> <code>models.py</code> aberto no VS Code.</figcaption></figure>
+  <p>Depois de escrever os modelos, gerei e apliquei as migrations:</p>
+<pre>python manage.py makemigrations
+python manage.py migrate</pre>
+</section>
+
+<section>
+  <p class="eyebrow">06 · Conteúdo</p>
+  <h2>O cardápio entra pelo código</h2>
+  <p>Eu não queria que o professor clonasse o projeto e encontrasse um site vazio. Então criei uma <b>migration de dados</b> (<code>0002_dados_iniciais.py</code>) que cadastra as 4 categorias, os 15 produtos e os horários de fornada assim que alguém roda <code>migrate</code>.</p>
+  <p>Aqui a publicidade entrou de novo. Cada produto tem uma <b>chamada</b> escrita como título de anúncio: “Casca que estala. Miolo que abraça.” para o pão francês, “27 camadas. Nenhuma pressa.” para o croissant e “48 horas de paciência em cada fatia.” para o pão de fermentação natural. São frases curtas, sensoriais e que falam do processo, porque é isso que justifica o preço de uma padaria artesanal.</p>
+  <figure><img src="../prints/06-vscode-migration.jpg"><figcaption><b>Figura 6.</b> Migration de dados com o cardápio, as chamadas e os horários de fornada.</figcaption></figure>
+  <p>As fotos são do Unsplash, que tem licença livre. Escolhi todas com luz quente e fundo escuro ou neutro, para manter a mesma “direção de arte” em todo o cardápio, como se tivessem saído de uma única sessão de fotos.</p>
+</section>
+
+<section>
+  <p class="eyebrow">07 · Lógica</p>
+  <h2>Views, URLs, sacola e checkout</h2>
+  <p>As rotas ficaram em português e legíveis, porque URL também é texto que o cliente lê:</p>
+  <table>
+    <tr><th>URL</th><th>Página</th></tr>
+    <tr><td><code>/</code></td><td>Início, com o conceito, as fornadas do dia, o “como funciona” e os destaques</td></tr>
+    <tr><td><code>/cardapio/</code></td><td>Todos os produtos, com filtro <code>?categoria=</code></td></tr>
+    <tr><td><code>/produto/&lt;slug&gt;/</code></td><td>Detalhe do produto, com a quantidade e os horários de fornada</td></tr>
+    <tr><td><code>/sacola/</code></td><td>Sacola de compras</td></tr>
+    <tr><td><code>/finalizar/</code></td><td>Checkout: retirada ou entrega, horário e pagamento</td></tr>
+    <tr><td><code>/pedido/&lt;código&gt;/</code></td><td>Confirmação e acompanhamento do pedido</td></tr>
+    <tr><td><code>/acompanhar/</code></td><td>“Onde está meu pão?”: busca o pedido pelo código</td></tr>
+    <tr><td><code>/painel/</code></td><td>Painel da equipe (só para quem é <i>staff</i>)</td></tr>
+  </table>
+  <h3>Sacola na sessão</h3>
+  <p>A sacola não precisa de login. Criei uma classe <code>Sacola</code> (em <code>loja/sacola.py</code>) que guarda os itens na sessão do Django, que nada mais é do que um dicionário <code>{id_do_produto: quantidade}</code>. Ela soma o subtotal e entrega os itens prontos para o template.</p>
+  <h3>Horários de retirada</h3>
+  <p>Essa é a regra que ataca a fila de verdade. O cliente só pode escolher horários com pelo menos <b>20 minutos de antecedência</b> (o tempo de separar e embalar), em janelas de <b>15 minutos</b>, dentro do expediente (6h30 às 20h). Se a padaria já fechou, o site oferece os horários de amanhã.</p>
+<pre><span class="k">def</span> horarios_disponiveis(agora=None):
+    agora = agora <span class="k">or</span> timezone.localtime()
+    inicio = agora + timedelta(minutes=PREPARO_MINUTOS)   <span class="c"># 20 min de preparo</span>
+    ...
+    resto = inicio.minute % INTERVALO                      <span class="c"># arredonda para 15 em 15</span>
+    <span class="k">if</span> resto <span class="k">or</span> inicio.second:
+        inicio += timedelta(minutes=INTERVALO - resto)
+    ...
+    rotulo_dia = <span class="s">'Hoje'</span> <span class="k">if</span> dia == agora.date() <span class="k">else</span> <span class="s">'Amanhã'</span></pre>
+  <h3>Checkout</h3>
+  <p>O formulário é um <code>ModelForm</code> do Pedido. Ele valida o telefone (só números, com DDD) e só exige endereço quando a opção é entrega. Ao confirmar, a view cria o pedido e os itens, limpa a sacola e leva o cliente para a página do pedido, que mostra o código.</p>
+  <figure><img src="../prints/07-vscode-views.jpg"><figcaption><b>Figura 7.</b> <code>views.py</code> no VS Code.</figcaption></figure>
+</section>
+
+<section>
+  <p class="eyebrow">08 · Interface</p>
+  <h2>Templates e CSS</h2>
+  <p>Todas as páginas herdam de um <code>base.html</code> com o menu fixo (com efeito de vidro desfocado, bem no estilo Apple), as mensagens de aviso e o rodapé. O logo é um SVG que desenhei: um pão visto de cima com os três cortes da pestana.</p>
+  <figure><img src="../prints/08-vscode-template-home.jpg"><figcaption><b>Figura 8.</b> Template da home, usando as tags do Django.</figcaption></figure>
+  <p>Não usei Bootstrap nem outro framework de CSS. Queria controle total da tipografia e do espaçamento, que é onde mora a diferença entre um site “de template” e um site com cara de marca. O CSS começa pelas mesmas variáveis do guia do Figma (<code>--crust</code>, <code>--bg-alt</code>, <code>--ink</code>…). A fonte é a do sistema (<code>-apple-system</code>, que vira SF Pro no Mac e no iPhone), com a Inter como reserva e a Instrument Serif em itálico só nas frases de efeito.</p>
+  <figure><img src="../prints/09-vscode-css.jpg"><figcaption><b>Figura 9.</b> <code>site.css</code>: variáveis de cor iguais às do Figma.</figcaption></figure>
+  <p>O JavaScript é pequeno e só cuida de detalhes de experiência: o menu no celular, as seções que aparecem suavemente ao rolar a página, os botões de + e − da quantidade e, no checkout, esconder o campo de endereço e a taxa quando o cliente escolhe retirada.</p>
+</section>
+
+<section>
+  <p class="eyebrow">09 · Resultado</p>
+  <h2>O site funcionando, tela por tela</h2>
+  <h3>Início</h3>
+  <p>A primeira dobra é um anúncio: a frase-conceito, a promessa em uma linha, um único botão (“Fazer pedido”) e a foto dos pães. Nada mais compete com isso.</p>
+  <figure><img src="../prints/13-site-home.jpg"><figcaption><b>Figura 10.</b> Home: a primeira coisa que o cliente vê.</figcaption></figure>
+  <div class="dupla">
+    <figure><img src="../prints/14-site-fornadas.jpg"><figcaption><b>Figura 11.</b> “Saindo do forno”: horários do dia com status em tempo real.</figcaption></figure>
+    <figure><img src="../prints/15-site-como-funciona.jpg"><figcaption><b>Figura 12.</b> Como funciona, em 3 passos.</figcaption></figure>
+    <figure><img src="../prints/16-site-destaques.jpg"><figcaption><b>Figura 13.</b> Produtos em destaque, em blocos grandes.</figcaption></figure>
+    <figure><img src="../prints/17-site-entrega.jpg"><figcaption><b>Figura 14.</b> Seção escura para a entrega, a segunda dor da Maria.</figcaption></figure>
+  </div>
+
+  <h3>Cardápio e produto</h3>
+  <p>No cardápio, os chips no topo filtram por categoria. O filtro vai na URL (<code>?categoria=paes</code>), então dá para compartilhar o link já filtrado. Cada card tem o selo “Mais pedido” quando o produto é destaque.</p>
+  <div class="dupla">
+    <figure><img src="../prints/18-site-cardapio.jpg"><figcaption><b>Figura 15.</b> Cardápio completo.</figcaption></figure>
+    <figure><img src="../prints/19-site-cardapio-filtro.jpg"><figcaption><b>Figura 16.</b> Filtrado por “Pães”.</figcaption></figure>
+  </div>
+  <figure><img src="../prints/20-site-produto.jpg"><figcaption><b>Figura 17.</b> Página do produto: descrição, quantidade e horários em que ele sai do forno.</figcaption></figure>
+
+  <h3>Sacola e checkout</h3>
+  <p>A sacola fala com o cliente: em vez de “Subtotal”, o título é “Sua sacola soma R$ 73,00.” No checkout, as opções viram cartões grandes e fáceis de tocar no celular. A taxa de entrega só aparece quando faz sentido.</p>
+  <figure><img src="../prints/21-site-sacola.jpg"><figcaption><b>Figura 18.</b> Sacola.</figcaption></figure>
+  <div class="dupla">
+    <figure><img src="../prints/23-site-checkout.jpg"><figcaption><b>Figura 19.</b> Checkout: “Quase lá.”</figcaption></figure>
+    <figure><img src="../prints/24-site-checkout-preenchido.jpg"><figcaption><b>Figura 20.</b> Preenchido com retirada e horário.</figcaption></figure>
+  </div>
+
+  <h3>Pedido confirmado e acompanhamento</h3>
+  <p>Depois de confirmar, o cliente recebe um <b>código curto</b> (duas letras e três números, fácil de falar no balcão) e uma linha do tempo com o status. A página se atualiza sozinha a cada 30 segundos, então dá para deixar aberta e ver quando o pedido fica pronto.</p>
+  <div class="dupla">
+    <figure><img src="../prints/26-site-pedido-confirmado.jpg"><figcaption><b>Figura 21.</b> Pedido confirmado com o código.</figcaption></figure>
+    <figure><img src="../prints/27-site-pedido-detalhes.jpg"><figcaption><b>Figura 22.</b> Detalhes do pedido.</figcaption></figure>
+    <figure><img src="../prints/27b-site-pedido-status-atualizado.jpg"><figcaption><b>Figura 23.</b> Status atualizado depois que a equipe avançou o pedido.</figcaption></figure>
+    <figure><img src="../prints/28-site-acompanhar.jpg"><figcaption><b>Figura 24.</b> “Onde está meu pão?”: busca pelo código.</figcaption></figure>
+  </div>
+
+  <h3>Sobre</h3>
+  <p>A página “Sobre” conta a história da padaria e o manifesto da Maria. Toda marca precisa de um porquê, e o dela está no título: <em class="serif">“Fila boa é a de massa descansando.”</em></p>
+  <div class="dupla">
+    <figure><img src="../prints/25-site-sobre.jpg"><figcaption><b>Figura 25.</b> Sobre.</figcaption></figure>
+    <figure><img src="../prints/25b-site-sobre-manifesto.jpg"><figcaption><b>Figura 26.</b> Manifesto.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">10 · Bastidores</p>
+  <h2>O lado da equipe: painel e admin</h2>
+  <p>Resolver a fila do cliente sem dar ferramenta para a equipe só ia mudar a fila de lugar. Por isso criei o <b>painel de pedidos</b>, protegido com <code>@staff_member_required</code>. Ele mostra os pedidos do dia em três colunas, ordenados pelo horário de retirada. Cada card tem os itens, as observações, se é balcão ou entrega, e um único botão que avança o status (“Marcar como ‘Em preparo’”, “Marcar como ‘Pronto’”…). A tela se atualiza sozinha a cada minuto, então pode ficar aberta num tablet na cozinha.</p>
+  <figure><img src="../prints/30-painel-equipe.jpg"><figcaption><b>Figura 27.</b> Painel da equipe com os pedidos em colunas.</figcaption></figure>
+  <figure><img src="../prints/30b-painel-avancou.jpg"><figcaption><b>Figura 28.</b> Depois de clicar no botão, o pedido passa para “Em preparo”.</figcaption></figure>
+  <p>Para a gestão, personalizei o <b>admin do Django</b>. Ele tem as cores da marca, miniatura da foto na lista de produtos, preço e destaque editáveis direto na lista, horários de fornada dentro da página do produto, e status editável na lista de pedidos, com filtro por data.</p>
+  <div class="dupla">
+    <figure><img src="../prints/31-admin-inicio.jpg"><figcaption><b>Figura 29.</b> Admin com a identidade da Fornada.</figcaption></figure>
+    <figure><img src="../prints/32-admin-produtos.jpg"><figcaption><b>Figura 30.</b> Produtos com foto e edição rápida.</figcaption></figure>
+    <figure><img src="../prints/33-admin-editar-produto.jpg"><figcaption><b>Figura 31.</b> Edição do produto com as fornadas.</figcaption></figure>
+    <figure><img src="../prints/34-admin-pedidos.jpg"><figcaption><b>Figura 32.</b> Lista de pedidos com status e total.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">11 · Responsivo</p>
+  <h2>No celular</h2>
+  <p>A maior parte dos pedidos de padaria vai sair do celular, de manhã, com uma mão só. Testei cada página na largura de um iPhone: o menu vira um botão, os cards ficam em uma coluna e as opções do checkout ficam grandes o bastante para o dedo.</p>
+  <figure><img src="../prints/35-site-mobile.jpg"><figcaption><b>Figura 33.</b> Home, cardápio, produto e acompanhamento do pedido no celular.</figcaption></figure>
+</section>
+
+<section>
+  <p class="eyebrow">12 · Qualidade</p>
+  <h2>Testes</h2>
+  <p>Escrevi 11 testes automatizados com o <code>TestCase</code> do Django, focados nas regras que não podem quebrar:</p>
+  <ul>
+    <li>todas as páginas públicas abrem, e o filtro de categoria funciona;</li>
+    <li>o painel da equipe exige login;</li>
+    <li>a sacola soma certo (10 pães franceses + 2 croissants = R$ 31,00);</li>
+    <li>o checkout cria o pedido com a taxa de entrega (R$ 37,00) e esvazia a sacola;</li>
+    <li>entrega sem endereço dá erro e não cria pedido;</li>
+    <li>a equipe consegue avançar o status, e o cliente acha o pedido pelo código, mesmo digitado em minúsculas;</li>
+    <li>a regra de horário: às 10h07, o primeiro horário é 10h30. Depois das 20h, o site oferece amanhã às 6h30;</li>
+    <li>o formato do preço em reais (R$ 1.234,50).</li>
+  </ul>
+  <figure><img src="../prints/12-vscode-testes.jpg"><figcaption><b>Figura 34.</b> <code>tests.py</code> no VS Code.</figcaption></figure>
+<pre>$ python manage.py test loja -v 2
+...
+test_acompanhar_por_codigo (loja.tests.FluxoDePedidoTest) ... ok
+test_checkout_cria_pedido_e_limpa_sacola (loja.tests.FluxoDePedidoTest) ... ok
+test_entrega_sem_endereco_da_erro (loja.tests.FluxoDePedidoTest) ... ok
+test_equipe_avanca_status (loja.tests.FluxoDePedidoTest) ... ok
+test_sacola_soma_itens (loja.tests.FluxoDePedidoTest) ... ok
+test_cardapio_filtra_por_categoria (loja.tests.PaginasTest) ... ok
+test_paginas_publicas_abrem (loja.tests.PaginasTest) ... ok
+test_painel_exige_login_da_equipe (loja.tests.PaginasTest) ... ok
+test_depois_de_fechar_oferece_amanha (loja.tests.RegrasTest) ... ok
+test_formato_brl (loja.tests.RegrasTest) ... ok
+test_horarios_respeitam_preparo_e_intervalo (loja.tests.RegrasTest) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.407s
+
+OK</pre>
+</section>
+
+<section>
+  <p class="eyebrow">13 · Entrega</p>
+  <h2>GitHub</h2>
+  <p>O código está num repositório público no GitHub. Antes de subir, criei um <code>.gitignore</code> para não enviar o ambiente virtual, o banco local (<code>db.sqlite3</code>) nem arquivos do sistema. Também escrevi um <code>README.md</code> que explica como rodar o projeto em poucos comandos. Como o cardápio vem pela migration, basta clonar, instalar e rodar o <code>migrate</code>:</p>
+<pre>git clone https://github.com/&lt;usuario&gt;/padaria-fornada.git
+cd padaria-fornada
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver</pre>
+  <p>Este relatório também está no repositório, em <code>docs/relatorio.pdf</code>, junto com todos os prints em <code>docs/prints/</code>.</p>
+</section>
+
+<section>
+  <p class="eyebrow">14 · Fechamento</p>
+  <h2>Conclusão</h2>
+  <p class="grande">O site faz o que a Maria pediu. O cliente compra sem sair de casa ou passa no balcão só para retirar, num horário que ele mesmo escolheu. E a equipe sabe exatamente o que preparar e em que ordem.</p>
+  <p>Tecnicamente, o projeto passou por quase tudo que vimos de Django: modelos com relacionamentos, migrations (inclusive de dados), views baseadas em função, formulários com validação, sessão, template tags e filtros próprios, controle de acesso, personalização do admin e testes automatizados.</p>
+  <p>Mas o que mais me marcou foi juntar as duas formações. A publicidade me ensinou que ninguém compra uma funcionalidade, compra o que ela resolve. Então cada decisão aqui começou pela pergunta “o que a Maria e o cliente dela sentem?”, e só depois vinha “qual model, qual view?”. O código faz o site funcionar, e o conceito, o texto e o design fazem alguém querer usar.</p>
+  <p>Se o projeto continuasse, os próximos passos seriam: pagamento por Pix de verdade, aviso por WhatsApp quando o pedido ficar pronto e um relatório de vendas por horário, para a Maria planejar as fornadas com dados.</p>
+  <p style="margin-top:14mm" class="serif" >Pão quente. Sem fila.</p>
+</section>
+
+</body>
+</html>

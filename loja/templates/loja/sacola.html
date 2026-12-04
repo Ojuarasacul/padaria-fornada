@@ -1,0 +1,60 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}Sacola · Fornada{% endblock %}
+
+{% block conteudo %}
+<div class="wrap">
+  {% if itens %}
+  <header class="sacola-head">
+    <h1 class="title">Sua sacola soma {{ subtotal|brl }}.</h1>
+    <p class="lead" style="font-size:17px">Retirada no balcão expresso sem custo. Entrega por R$ 6,00.</p>
+    <a class="btn" href="{% url 'loja:finalizar' %}">Finalizar pedido</a>
+  </header>
+
+  {% for i in itens %}
+  <div class="linha-item">
+    <img src="{{ i.produto.url_imagem }}" alt="{{ i.produto.nome }}">
+    <div>
+      <h3><a href="{{ i.produto.get_absolute_url }}">{{ i.produto.nome }}</a></h3>
+      <p>{{ i.produto.preco|brl }} / {{ i.produto.unidade }}</p>
+    </div>
+    <form method="post" action="{% url 'loja:sacola_adicionar' i.produto.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="substituir" value="1">
+      <input type="hidden" name="proximo" value="{% url 'loja:sacola' %}">
+      <label class="sr-only" for="q{{ i.produto.id }}">Quantidade</label>
+      <select id="q{{ i.produto.id }}" name="quantidade" data-autosubmit>
+        {% for n in "123456789012345678901234"|make_list %}
+        <option value="{{ forloop.counter }}" {% if forloop.counter == i.quantidade %}selected{% endif %}>{{ forloop.counter }}</option>
+        {% endfor %}
+      </select>
+    </form>
+    <div class="valor">
+      {{ i.total|brl }}
+      <form method="post" action="{% url 'loja:sacola_remover' i.produto.id %}">
+        {% csrf_token %}<button class="remover" type="submit">Remover</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="resumo">
+    <div class="resumo-linha"><span>Subtotal</span><span>{{ subtotal|brl }}</span></div>
+    <div class="resumo-linha"><span>Retirada no balcão</span><span>Grátis</span></div>
+    <div class="resumo-total"><span>Total</span><span>{{ subtotal|brl }}</span></div>
+    <a class="btn btn-block" href="{% url 'loja:finalizar' %}" style="margin-top:24px">Finalizar pedido</a>
+    <p style="text-align:center;margin-top:16px"><a class="link-more" href="{% url 'loja:cardapio' %}">Continuar comprando</a></p>
+  </div>
+  <div style="height:100px"></div>
+
+  {% else %}
+  <div class="vazio">
+    <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width=".8"><path d="M2.2 5.6h13.6l-.9 12.1a1.4 1.4 0 0 1-1.4 1.3H4.5a1.4 1.4 0 0 1-1.4-1.3L2.2 5.6z"/><path d="M5.8 7.6V4.8a3.2 3.2 0 0 1 6.4 0v2.8"/></svg>
+    <h1 class="title">Sua sacola está vazia.</h1>
+    <p class="lead">Que tal começar pelo pão que acabou de sair?</p>
+    <div class="cta-row"><a class="btn" href="{% url 'loja:cardapio' %}">Ver cardápio</a></div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

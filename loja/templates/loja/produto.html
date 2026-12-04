@@ -1,0 +1,65 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}{{ produto.nome }} · Fornada{% endblock %}
+
+{% block conteudo %}
+<div class="wrap-wide">
+  <a class="voltar" href="{% url 'loja:cardapio' %}?categoria={{ produto.categoria.slug }}">{{ produto.categoria.nome }}</a>
+  <div class="produto">
+    <div class="produto-img"><img src="{{ produto.url_imagem }}" alt="{{ produto.nome }}"></div>
+
+    <div>
+      {% if produto.destaque %}<p class="eyebrow">Mais pedido</p>{% endif %}
+      <h1>{{ produto.nome }}</h1>
+      <p class="chamada">{{ produto.chamada }}</p>
+      <p class="preco-grande">{{ produto.preco|brl }} <small>/ {{ produto.unidade }}</small></p>
+
+      {% if produto.disponivel %}
+      <form method="post" action="{% url 'loja:sacola_adicionar' produto.id %}" class="comprar">
+        {% csrf_token %}
+        <div class="stepper">
+          <button type="button" data-passo="-1" aria-label="Diminuir">−</button>
+          <input type="number" name="quantidade" value="1" min="1" max="50" aria-label="Quantidade">
+          <button type="button" data-passo="1" aria-label="Aumentar">+</button>
+        </div>
+        <button class="btn btn-block" type="submit">Adicionar à sacola</button>
+      </form>
+      {% else %}
+      <p class="cancelado">Esgotado por hoje</p>
+      {% endif %}
+
+      <div class="box">
+        {% if fornadas %}
+        <h4>Sai do forno às</h4>
+        <div class="horarios">
+          {% for f in fornadas %}<span class="{{ f.status }}">{{ f.horario|time:"H:i" }}</span>{% endfor %}
+        </div>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">Verde: quentinho agora. Laranja: está no forno.</p>
+        {% else %}
+        <h4>Feito sob demanda</h4>
+        <p class="muted" style="margin:0;font-size:15px">Preparado na hora ou por encomenda. Escolha o horário no fim do pedido.</p>
+        {% endif %}
+      </div>
+
+      <div class="descricao">{{ produto.descricao|linebreaks }}</div>
+    </div>
+  </div>
+</div>
+
+{% if relacionados %}
+<section class="section-tight section-alt">
+  <div class="wrap-wide">
+    <h2 class="title-sm" style="margin-bottom:32px">Combina com.</h2>
+    <div class="grid-produtos" style="padding-bottom:0">
+      {% for p in relacionados %}
+      <a class="card" href="{{ p.get_absolute_url }}">
+        <div class="card-img"><img src="{{ p.url_imagem }}" alt="{{ p.nome }}" loading="lazy"></div>
+        <div class="card-body"><h3>{{ p.nome }}</h3><p>{{ p.preco|brl }} / {{ p.unidade }}</p></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

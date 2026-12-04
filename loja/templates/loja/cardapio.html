@@ -1,0 +1,49 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block titulo %}Cardápio · Fornada{% endblock %}
+
+{% block subnav %}
+<div class="subnav">
+  <div class="wrap-wide subnav-inner">
+    <p class="subnav-title">Cardápio</p>
+    <div class="chips">
+      <a class="chip {% if not ativa %}ativo{% endif %}" href="{% url 'loja:cardapio' %}">Tudo</a>
+      {% for c in categorias %}
+      <a class="chip {% if ativa == c.slug %}ativo{% endif %}" href="?categoria={{ c.slug }}">{{ c.nome }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block conteudo %}
+<div class="wrap-wide">
+  <header class="page-head">
+    <h1 class="headline">Feito hoje.<br><span class="muted">Do jeito certo.</span></h1>
+  </header>
+
+  <div class="grid-produtos">
+    {% for p in produtos %}
+    <article class="card">
+      <a href="{{ p.get_absolute_url }}" class="card-img"><img src="{{ p.url_imagem }}" alt="{{ p.nome }}" loading="lazy"></a>
+      <div class="card-body">
+        <span class="card-tag">{% if p.destaque %}Mais pedido{% endif %}</span>
+        <h3><a href="{{ p.get_absolute_url }}" style="color:inherit">{{ p.nome }}</a></h3>
+        <p>{{ p.chamada }}</p>
+        <div class="card-foot">
+          <span class="preco-linha">{{ p.preco|brl }} <small>/ {{ p.unidade }}</small></span>
+          <form method="post" action="{% url 'loja:sacola_adicionar' p.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+            <button class="btn btn-sm" type="submit">Adicionar</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% empty %}
+    <p class="muted">Nada por aqui nessa categoria hoje.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

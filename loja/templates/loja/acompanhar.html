@@ -1,0 +1,17 @@
+{% extends 'loja/base.html' %}
+
+{% block titulo %}Meu pedido · Fornada{% endblock %}
+
+{% block conteudo %}
+<div class="wrap" style="text-align:center;padding:120px 0 160px">
+  <p class="eyebrow">Meu pedido</p>
+  <h1 class="title">Onde está meu pão?</h1>
+  <p class="lead">Digite o código que apareceu quando você fez o pedido.</p>
+  <form class="form-codigo" method="get">
+    <label class="sr-only" for="id_codigo">Código do pedido</label>
+    {{ form.codigo }}
+    <button class="btn" type="submit">Buscar</button>
+  </form>
+  {% for e in form.codigo.errors %}<p class="erro" style="color:#d70015;margin-top:14px">{{ e }}</p>{% endfor %}
+</div>
+{% endblock %}
