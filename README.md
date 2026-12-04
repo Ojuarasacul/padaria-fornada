@@ -23,7 +23,7 @@ O site resolve dois problemas que a diretora apontou: **filas longas no balcão*
 Você precisa do Python 3.10 ou mais novo.
 
 ```bash
-git clone https://github.com/<seu-usuario>/padaria-fornada.git
+git clone https://github.com/Ojuarasacul/padaria-fornada.git
 cd padaria-fornada
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
