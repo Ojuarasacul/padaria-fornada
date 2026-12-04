@@ -160,6 +160,9 @@ pip install -r requirements.txt</pre>
     <li><b>config</b>: as configurações gerais do site, como idioma, fuso horário e onde ficam os arquivos;</li>
     <li><b>loja</b>: tudo o que é da padaria, ou seja, produtos, pedidos, páginas, fotos e o visual.</li>
   </ul>
+  <p>Para criar essa estrutura, bastaram dois comandos no terminal:</p>
+<pre>django-admin startproject config .
+python manage.py startapp loja</pre>
   <p>Nas configurações, mudei o idioma para português e o fuso horário para o de Brasília. Isso foi importante porque o site trabalha com horários de retirada e de fornada, e eles precisam bater com o relógio da padaria.</p>
   <p>Também tirei de dentro do código a "chave secreta" do projeto, que é uma espécie de senha interna do Django. Como o código fica público no GitHub, ela não pode ficar exposta.</p>
   <figure><img src="../prints/05-vscode-settings.jpg"><figcaption><b>Figura 4.</b> Arquivo de configurações aberto no VS Code. À esquerda aparece a estrutura de pastas (config e loja) e, embaixo, o terminal.</figcaption></figure>
@@ -180,6 +183,15 @@ pip install -r requirements.txt</pre>
   <p>Um detalhe que achei importante: o item do pedido guarda o <b>preço do dia da compra</b>. Se a Maria aumentar o preço amanhã, os pedidos antigos continuam com o valor certo.</p>
   <p>O pedido também segue o mesmo caminho da rotina da loja: <b>Recebido → Em preparo → Pronto</b> (ou <b>A caminho</b>, se for entrega) <b>→ Concluído</b>.</p>
   <p>E a fornada sabe dizer sozinha se o pão "acabou de sair", "está no forno" ou "sai em breve". Para isso, ela compara o horário dela com a hora atual. É essa informação que aparece na página inicial do site.</p>
+  <p>O trecho que faz essa conta ficou assim. Em resumo, ele vê quantos minutos faltam para a fornada e escolhe a frase certa:</p>
+<pre><span class="k">def</span> status(self, agora=None):
+    agora = agora <span class="k">or</span> timezone.localtime().time()
+    h = self.horario
+    minutos = (h.hour * 60 + h.minute) - (agora.hour * 60 + agora.minute)
+    <span class="k">if</span> minutos &lt;= -45: <span class="k">return</span> <span class="s">'passou'</span>
+    <span class="k">if</span> minutos &lt;= 0:   <span class="k">return</span> <span class="s">'quentinho'</span>
+    <span class="k">if</span> minutos &lt;= 30:  <span class="k">return</span> <span class="s">'no-forno'</span>
+    <span class="k">return</span> <span class="s">'em-breve'</span></pre>
   <figure><img src="../prints/04-vscode-models.jpg"><figcaption><b>Figura 5.</b> Arquivo <code>models.py</code>, onde descrevi as tabelas. Na lateral fica a lista de arquivos do projeto.</figcaption></figure>
   <p>Depois de descrever as tabelas, rodei dois comandos que criam o banco de dados de verdade:</p>
 <pre>python manage.py makemigrations
@@ -221,6 +233,16 @@ python manage.py migrate</pre>
   <h3>Os horários de retirada</h3>
   <p>Essa é a regra que resolve a fila de verdade. O cliente só escolhe horários com pelo menos <b>20 minutos de antecedência</b>, que é o tempo de separar e embalar o pedido. Os horários aparecem de <b>15 em 15 minutos</b>, sempre dentro do horário de funcionamento (6h30 às 20h). Se a padaria já fechou, o site oferece os horários do dia seguinte.</p>
   <p>Por exemplo: se o cliente entra no site às 10h07, o primeiro horário que aparece para ele é 10h30.</p>
+  <p>No código, essa regra ficou assim (os comentários em cinza explicam cada parte):</p>
+<pre><span class="k">def</span> horarios_disponiveis(agora=None):
+    agora = agora <span class="k">or</span> timezone.localtime()
+    inicio = agora + timedelta(minutes=PREPARO_MINUTOS)   <span class="c"># 20 min de preparo</span>
+    ...
+    resto = inicio.minute % INTERVALO                      <span class="c"># arredonda para 15 em 15</span>
+    <span class="k">if</span> resto <span class="k">or</span> inicio.second:
+        inicio += timedelta(minutes=INTERVALO - resto)
+    ...
+    rotulo_dia = <span class="s">'Hoje'</span> <span class="k">if</span> dia == agora.date() <span class="k">else</span> <span class="s">'Amanhã'</span></pre>
   <h3>Fechando o pedido</h3>
   <p>No formulário final, o site confere se o telefone tem DDD e só pede o endereço quando a pessoa escolhe entrega. Quando está tudo certo, o pedido é salvo, a sacola é esvaziada e o cliente vai para a página com o código do pedido.</p>
   <figure><img src="../prints/07-vscode-views.jpg"><figcaption><b>Figura 7.</b> Liguei o site pelo botão Executar do VS Code. Embaixo, no terminal, o Django avisa que o site está no ar e mostra o endereço para abrir no navegador.</figcaption></figure>
@@ -324,6 +346,24 @@ python manage.py migrate</pre>
     <li>o preço aparece no formato brasileiro (R$ 1.234,50).</li>
   </ul>
   <p>Rodei os testes pelo botão Executar do VS Code. No final, o terminal mostra <b>"Ran 11 tests"</b> e <b>"OK"</b>, que quer dizer que os 11 testes passaram.</p>
+<pre>$ python manage.py test loja -v 2
+...
+test_acompanhar_por_codigo (loja.tests.FluxoDePedidoTest) ... ok
+test_checkout_cria_pedido_e_limpa_sacola (loja.tests.FluxoDePedidoTest) ... ok
+test_entrega_sem_endereco_da_erro (loja.tests.FluxoDePedidoTest) ... ok
+test_equipe_avanca_status (loja.tests.FluxoDePedidoTest) ... ok
+test_sacola_soma_itens (loja.tests.FluxoDePedidoTest) ... ok
+test_cardapio_filtra_por_categoria (loja.tests.PaginasTest) ... ok
+test_paginas_publicas_abrem (loja.tests.PaginasTest) ... ok
+test_painel_exige_login_da_equipe (loja.tests.PaginasTest) ... ok
+test_depois_de_fechar_oferece_amanha (loja.tests.RegrasTest) ... ok
+test_formato_brl (loja.tests.RegrasTest) ... ok
+test_horarios_respeitam_preparo_e_intervalo (loja.tests.RegrasTest) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.407s
+
+OK</pre>
   <figure><img src="../prints/12-vscode-testes.jpg"><figcaption><b>Figura 34.</b> Testes rodando no VS Code. No terminal aparece o resultado final: 11 testes, todos OK.</figcaption></figure>
 </section>
 
