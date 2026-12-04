@@ -135,16 +135,18 @@
   <p>Professor, antes de escrever qualquer linha eu arrumei o meu ambiente de trabalho. Usei o <b>Visual Studio Code</b>, o editor que usamos em aula, e instalei algumas extensões. Elas funcionam como pequenos aplicativos dentro do VS Code, e estas me ajudaram bastante:</p>
   <table>
     <tr><th>Extensão</th><th>Para que usei</th></tr>
-    <tr><td>Python + Pylance</td><td>Sublinha erros enquanto eu digito e sugere o resto do comando. Para quem ainda está aprendendo, ajuda muito.</td></tr>
-    <tr><td>Django</td><td>Deixa colorido o código das páginas HTML, o que facilita enxergar onde começa e termina cada parte.</td></tr>
-    <tr><td>Figma for VS Code</td><td>Abre o meu guia visual do Figma dentro do editor. Assim eu conferia cores e medidas sem trocar de janela.</td></tr>
-    <tr><td>Material Icon Theme</td><td>Coloca um ícone diferente para cada tipo de arquivo, e a lista de pastas fica mais fácil de ler.</td></tr>
+    <tr><td>Python + Pylance</td><td>Sublinha erros enquanto eu digito e sugere o resto do comando.</td></tr>
+    <tr><td>Django</td><td>Deixa colorido o código das páginas HTML, mais fácil de ler.</td></tr>
+    <tr><td>Figma for VS Code</td><td>Abre o guia visual do Figma dentro do editor, para conferir cores e medidas.</td></tr>
+    <tr><td>Material Icon Theme</td><td>Um ícone para cada tipo de arquivo.</td></tr>
     <tr><td>Pacote pt-BR</td><td>Deixa o VS Code em português.</td></tr>
   </table>
+  <div class="dupla">
+    <figure><img src="../prints/02-vscode-extensao-figma.jpg"><figcaption><b>Figura 2.</b> Extensão Figma for VS Code instalada, com as pastas do projeto e o terminal.</figcaption></figure>
+    <figure><img src="../prints/03-vscode-extensao-django.jpg"><figcaption><b>Figura 3.</b> Extensão Django, para as páginas HTML.</figcaption></figure>
+  </div>
   <p>Também configurei dois atalhos no botão <b>Executar</b> do VS Code: um liga o site e o outro roda os testes. Assim eu não precisava decorar os comandos.</p>
-  <figure><img src="../prints/02-vscode-extensao-figma.jpg"><figcaption><b>Figura 2.</b> Página da extensão Figma for VS Code. À esquerda ficam as pastas do projeto e, embaixo, o terminal com o site rodando.</figcaption></figure>
-  <figure><img src="../prints/03-vscode-extensao-django.jpg"><figcaption><b>Figura 3.</b> Extensão Django, que usei para trabalhar nas páginas HTML.</figcaption></figure>
-  <p>Depois criei um <b>ambiente virtual</b>. É uma pasta separada onde ficam as ferramentas que o projeto usa: o Django e o Pillow, que serve para trabalhar com as fotos dos produtos. Assim o projeto não se mistura com outros programas do computador. Digitei estes comandos no terminal do próprio VS Code:</p>
+  <p>Depois criei um <b>ambiente virtual</b>, uma pasta separada com as ferramentas do projeto (o Django e o Pillow, para as fotos). Assim o projeto não se mistura com outros programas do computador:</p>
 <pre>python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt</pre>
