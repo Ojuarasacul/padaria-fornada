@@ -2,7 +2,7 @@
 
 **Pão quente. Sem fila.**
 
-Site de pedidos para a padaria da Maria, desenvolvido para a Atividade Avaliativa de Desenvolvimento Web (IESB).
+Site de pedidos para a padaria da Maria, desenvolvido para a atividade "Desenvolvimento de aplicação Web utilizando Django" (IESB, turma Construção de Backend).
 O site resolve dois problemas que a diretora apontou: **filas longas no balcão** e **clientes que precisam se deslocar até a loja para comprar**.
 
 ![Página inicial](docs/prints/13-site-home.jpg)
@@ -66,7 +66,7 @@ padaria-fornada/
 ├── templates/admin/     # identidade visual do admin
 ├── docs/
 │   ├── relatorio.pdf    # relatório / tutorial da atividade
-│   └── prints/          # capturas de tela usadas no relatório
+│   └── prints/          # imagens deste README
 └── .vscode/             # extensões recomendadas e configuração de debug
 ```
 

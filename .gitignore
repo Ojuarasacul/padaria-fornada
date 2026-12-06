@@ -11,3 +11,10 @@ staticfiles/
 
 # Sistema
 .DS_Store
+
+# Material de trabalho do relatório (fica só no computador)
+docs/relatorio-editavel.docx
+docs/relatorio/
+docs/prints/*
+!docs/prints/01-figma-guia-visual.jpg
+!docs/prints/13-site-home.jpg
